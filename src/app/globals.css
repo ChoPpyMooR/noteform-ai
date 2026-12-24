@@ -1,0 +1,137 @@
+@import "tailwindcss";
+body {
+  background: #f8f8f5;
+  color: #202239;
+  font-family: Arial, Helvetica, sans-serif;
+}
+header,
+.bar {
+  border-bottom: 1px solid #e6e6e9;
+}
+.mode,
+.count,
+li span {
+  font-size: 13px;
+  font-weight: 600;
+  background: #edeefd;
+  color: #424abc;
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.mode:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.07;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #414bd9;
+}
+p,
+small {
+  color: #64677b;
+}
+.panel {
+  padding: 0 25px 24px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e1e2e8;
+  box-shadow: 0 4px 12px #24253c05;
+  min-height: 426px;
+  min-width: 0;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.count {
+  margin-left: 5px;
+}
+button {
+  color: #414bd9;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  text-decoration: underline;
+}
+textarea {
+  flex: 1;
+  min-height: 190px;
+  resize: vertical;
+  line-height: 1.7;
+  padding: 4px;
+}
+textarea::placeholder {
+  color: #74788a;
+}
+:focus-visible {
+  outline: 2px solid #5961df;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+.primary {
+  border-radius: 12px;
+  background: #414bd9;
+  color: white;
+  font-size: 16px;
+  padding: 12px;
+}
+.primary span {
+  margin-left: 8px;
+  font-size: 19px;
+}
+.primary:hover {
+  background: #333bbb;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+li {
+  padding: 16px 3px;
+  border-bottom: 1px solid #eee;
+  overflow-wrap: anywhere;
+}
+li span {
+  text-transform: capitalize;
+}
+.high {
+  color: #a03928;
+  background: #ffebe5;
+}
+.medium {
+  color: #875408;
+  background: #fff2cf;
+}
+.low {
+  color: #196850;
+  background: #def6eb;
+}
+@media (max-width: 767px) {
+  .panel {
+    padding: 0 18px 18px;
+    min-height: 330px;
+  }
+}

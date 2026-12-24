@@ -1,0 +1,15 @@
+# Only send build inputs to Docker.
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!src/
+!src/**/*.ts
+!src/**/*.tsx
+!src/**/*.css
+**/.env*
+**/.git
+**/*.test.*
+**/*.spec.*

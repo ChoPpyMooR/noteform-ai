@@ -1,0 +1,36 @@
+{
+  "name": "task-assistant",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "openai": "^6",
+    "zod": "^4",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4",
+    "vitest": "^4",
+    "@vitest/coverage-v8": "^4",
+    "@testing-library/react": "^16",
+    "@testing-library/dom": "^10",
+    "jsdom": "^28"
+  }
+}

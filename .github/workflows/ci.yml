@@ -1,0 +1,73 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LLM_PROVIDER: mock
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:coverage
+      - run: npm run build
+
+      - name: Build production image
+        run: docker build -t noteform:ci .
+
+      - name: Smoke test mock extraction without network access
+        shell: bash
+        run: |
+          container=$(docker run -d --network none -e LLM_PROVIDER=mock noteform:ci)
+          trap 'docker rm -f "$container" >/dev/null' EXIT
+          docker exec -i "$container" node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { setTimeout as wait } from "node:timers/promises";
+
+          assert.ok(!process.env.OPENAI_API_KEY, "Unexpected OpenAI credential");
+          const base = "http://127.0.0.1:3000";
+          const signal = AbortSignal.timeout(30_000);
+          while (true) {
+            try {
+              const page = await fetch(base, { signal });
+              assert.equal(page.status, 200);
+              assert.match(await page.text(), /Noteform/i);
+              break;
+            } catch (error) {
+              if (error.cause?.code !== "ECONNREFUSED") throw error;
+              await wait(250);
+            }
+          }
+
+          const response = await fetch(base + "/api/tasks/extract", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ notes: "Call Mia by 2027-01-03." }),
+            signal,
+          });
+          assert.equal(response.status, 200);
+          const result = await response.json();
+          assert.equal(result.success, true);
+          assert.equal(result.meta.provider, "mock");
+          assert.equal(result.data.tasks[0].name, "Call Mia");
+          assert.equal(result.data.tasks[0].deadline, "2027-01-03");
+          console.log("Homepage and mock extraction passed");
+          JS
